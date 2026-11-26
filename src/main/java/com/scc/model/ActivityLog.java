@@ -1,16 +1,15 @@
 package com.scc.model;
 
-import java.sql.Timestamp;
-
 public record ActivityLog(
         int id,
         int userId,
+        String username,
         String actionType,
         String description,
-        Timestamp timestamp
+        String timestamp
 ) {
     @Override
     public String toString() {
-        return String.format("[ID: %d] User %d | %s | %s | %s", id, userId, actionType, description, timestamp);
+        return String.format("[%s] User '%s' (ID: %d) -> %s: %s", timestamp, username, userId, actionType, description);
     }
 }
